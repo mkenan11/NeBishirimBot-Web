@@ -152,7 +152,7 @@ export function PantryScreen() {
           href="/app/photo"
           aria-label="Şəkildən əlavə et"
           title="Şəkildən əlavə et"
-          className="grid size-10 shrink-0 place-items-center rounded-full text-forest-800 hover:bg-forest-900/5"
+          className="grid size-10 shrink-0 place-items-center rounded-full text-forest-800 transition-[background-color,scale] duration-200 hover:scale-110 hover:bg-sage motion-reduce:hover:scale-100"
         >
           <Camera className="size-5" aria-hidden />
         </Link>
@@ -259,11 +259,13 @@ export function PantryScreen() {
         </div>
 
         {items === null ? (
-          <div className="mt-2 flex flex-wrap gap-2" aria-hidden>
-            {[72, 96, 64, 88, 80].map((w) => (
-              <span key={w} className="h-10 animate-pulse rounded-full bg-forest-900/8" style={{ width: w }} />
-            ))}
-          </div>
+          // Boş siyahı qutusu ilə eyni ölçü: siyahı gələndə səhifə sürüşmür və LCP ilk boyamada olur.
+          <p
+            aria-busy="true"
+            className="mt-2 animate-pulse rounded-3xl border-2 border-dashed border-forest-900/15 bg-white/60 px-4 py-8 text-center text-muted"
+          >
+            Siyahın yüklənir…
+          </p>
         ) : count === 0 ? (
           <p className="mt-2 rounded-3xl border-2 border-dashed border-forest-900/25 bg-white/60 px-4 py-8 text-center text-muted">
             Siyahın boşdur. Yaz, şəkil çək və ya «Tez əlavə et»-dən seç.

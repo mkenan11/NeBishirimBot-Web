@@ -62,7 +62,7 @@ export function ProductTourTabs({ items }: { items: TourItem[] }) {
         >
           <div className="md:order-2">{item.visual}</div>
           {/* Telefon uzundur: mətn yanında "yapışıq" qalır ki, sol yarı boş görünməsin. */}
-          <div className="md:sticky md:top-28 md:order-1 md:pt-10">
+          <div className="md:sticky md:top-[30vh] md:order-1 md:pt-10">
             <h3 className="text-[1.9rem] leading-tight font-semibold text-forest-900 sm:text-4xl">{item.title}</h3>
             <ul className="mt-6 space-y-4">
               {item.points.map((point) => (

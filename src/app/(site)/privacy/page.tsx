@@ -62,7 +62,7 @@ export default function PrivacyPage() {
               <strong>Ərzaqların</strong>: siyahına əlavə etdiyin və təsdiqlədiyin məhsullar.
             </li>
             <li>
-              <strong>Seçilmiş reseptlərin</strong>: «⭐ Seçilmişlərə əlavə et» ilə saxladıqların.
+              <strong>Seçilmiş reseptlərin</strong>: «Seçilmişlərə əlavə et» ilə saxladıqların.
             </li>
             <li>
               <strong>Sessiya və seçimlər</strong>: botun söhbətdə harada qaldığını, son resept siyahısını, vaxt və
@@ -108,8 +108,8 @@ export default function PrivacyPage() {
         <Block id="silme" title="Məlumatlarını necə silə bilərsən?">
           <p>
             <strong>Bütün hesab məlumatlarını silmək üçün</strong> botla şəxsi söhbətdə{" "}
-            <code className="rounded bg-sage px-1.5 py-0.5 text-forest-900">/delete_my_data</code> yaz və ya «ℹ️ Kömək»
-            → «🔐 Məxfilik və məlumatlarım» bölməsində «🗑️ Bütün məlumatlarımı sil» düyməsini seç. Təsdiq üçün 5
+            <code className="rounded bg-sage px-1.5 py-0.5 text-forest-900">/delete_my_data</code> yaz və ya «Kömək»
+            → «Məxfilik və məlumatlarım» bölməsində «Bütün məlumatlarımı sil» düyməsini seç. Təsdiq üçün 5
             dəqiqə vaxtın olur.
           </p>
           <p>Təsdiqdən sonra bunlar birlikdə silinir: ərzaqların, seçilmiş reseptlərin, alış-veriş siyahın, sessiyan və istifadəçi qeydin.</p>
@@ -123,7 +123,7 @@ export default function PrivacyPage() {
             <li>Xarici xidmətlərin (məsələn, Google) öz qeydləri.</li>
           </ul>
           <p>
-            «🧺 Ərzaqlarım» bölməsindəki «🗑️ Hamısını sil» düyməsi isə yalnız ərzaq siyahısını təmizləyir; digər
+            «Ərzaqlarım» bölməsindəki «Hamısını sil» düyməsi isə yalnız ərzaq siyahısını təmizləyir; digər
             məlumatlar qalır.
           </p>
         </Block>

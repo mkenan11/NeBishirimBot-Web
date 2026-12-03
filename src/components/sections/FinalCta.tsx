@@ -1,5 +1,6 @@
 import { site } from "@/content/site";
-import { ButtonLink } from "../Button";
+import { ArrowRight } from "lucide-react";
+import { arrowClass, ButtonLink } from "../Button";
 import { LeafShape, TelegramIcon } from "../icons";
 
 export function FinalCta() {
@@ -17,6 +18,7 @@ export function FinalCta() {
         <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
           <ButtonLink href="/app" variant="onDark">
             İndi sına
+            <ArrowRight className={`size-[18px] ${arrowClass}`} aria-hidden />
           </ButtonLink>
           <ButtonLink href={site.links.telegram} variant="onDarkOutline">
             <TelegramIcon className="size-[18px]" />

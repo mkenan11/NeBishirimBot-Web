@@ -48,6 +48,9 @@ export function FavoritesScreen() {
           <p className="mt-1 text-[15px] text-muted">
             Resepti açanda «Seçilmişlərə əlavə et» düyməsi ilə saxlaya bilərsən.
           </p>
+          <p className="mt-1 text-[15px] text-muted">
+            Qeydiyyat lazım deyil: seçilmişlər bu brauzerdəki sessiyanda saxlanılır.
+          </p>
           <Link
             href="/app/recipes"
             className="mt-4 inline-flex min-h-11 items-center rounded-full bg-forest-800 px-5 font-semibold text-cream hover:bg-forest-700"

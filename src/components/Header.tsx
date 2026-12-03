@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { nav, site } from "@/content/site";
 import { ButtonLink } from "./Button";
+import { HashLink } from "./HashLink";
 import { GitHubIcon } from "./icons";
 import { Logo, logoHover } from "./Logo";
 import { MobileNav } from "./MobileNav";
@@ -18,9 +19,9 @@ export function Header() {
           <ul className="flex items-center gap-1 text-[15px] text-muted">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="inline-block rounded-full px-3 py-2 transition-[background-color,color,translate] duration-200 hover:-translate-y-px hover:bg-sage hover:text-forest-900">
+                <HashLink href={item.href} className="inline-block rounded-full px-3 py-2 transition-[background-color,color,translate] duration-200 hover:-translate-y-px hover:bg-sage hover:text-forest-900">
                   {item.label}
-                </Link>
+                </HashLink>
               </li>
             ))}
             <li>

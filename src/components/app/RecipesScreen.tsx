@@ -87,6 +87,9 @@ export function RecipesScreen() {
         <div className="mt-4 rounded-3xl border border-forest-900/15 bg-white px-6 py-8 text-center shadow-card">
           <p className="text-lg font-semibold text-forest-900">Evdəkilərlə nə hazırlaya bilərsən?</p>
           <p className="mt-1 text-[15px] text-muted">AI siyahındakı ərzaqlara uyğun reseptlər seçəcək.</p>
+          <p className="mt-1 text-[15px] text-muted">
+            Hər reseptdə hazırlanma vaxtı, çatışmayan ərzaqlar və addım-addım bişirmə qaydası olur.
+          </p>
           <Button className="mt-5" onClick={() => run(api.search, true)}>
             <Search className="size-4" aria-hidden />
             Reseptləri tap

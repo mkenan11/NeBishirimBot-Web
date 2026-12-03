@@ -41,7 +41,7 @@ export function QuickAdd({
         type="button"
         onClick={() => onAdd(name)}
         disabled={busy === `quick-${name}`}
-        className="inline-flex min-h-9 items-center gap-1 rounded-full border border-dashed border-forest-900/30 bg-white/70 px-3 text-sm font-medium text-forest-800 transition-colors hover:border-solid hover:border-forest-800 hover:bg-white disabled:opacity-50"
+        className="inline-flex min-h-9 items-center gap-1 rounded-full border border-dashed border-forest-900/30 bg-white/70 px-3 text-sm font-medium text-forest-800 transition-colors hover:-translate-y-px hover:border-solid hover:border-forest-800 hover:bg-white disabled:opacity-50 motion-reduce:hover:translate-y-0"
       >
         <Plus className="size-3.5" aria-hidden />
         {name}
@@ -64,7 +64,7 @@ export function QuickAdd({
             aria-expanded={open}
             aria-controls="quick-groups"
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-white px-3 text-sm font-semibold text-forest-800 shadow-card hover:bg-cream"
+            className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-white px-3 text-sm font-semibold text-forest-800 shadow-card transition-[background-color,color,translate] duration-200 hover:-translate-y-px hover:bg-forest-800 hover:text-cream motion-reduce:hover:translate-y-0"
           >
             {open ? "Daha az" : `Hamısı (${all.length})`}
             <ChevronDown className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />

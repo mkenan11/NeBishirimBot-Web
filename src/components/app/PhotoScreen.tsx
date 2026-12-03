@@ -127,6 +127,20 @@ export function PhotoScreen() {
         </button>
       ) : null}
 
+      {(phase === "idle" || phase === "done") && (
+        <ul className="mt-4 grid gap-2 text-[15px] text-muted sm:grid-cols-3">
+          <li className="rounded-2xl bg-white/70 px-4 py-3">
+            <span className="font-semibold text-forest-900">Yaxşı işıq.</span> Gün işığında və ya lampa altında çək.
+          </li>
+          <li className="rounded-2xl bg-white/70 px-4 py-3">
+            <span className="font-semibold text-forest-900">Hamısı kadrda.</span> Ərzaqlar üst-üstə olmasın.
+          </li>
+          <li className="rounded-2xl bg-white/70 px-4 py-3">
+            <span className="font-semibold text-forest-900">Sən təsdiqlə.</span> Tanınanları yoxlayıb düzəldə bilərsən.
+          </li>
+        </ul>
+      )}
+
       <div className="mt-4 space-y-4" aria-live="polite">
         {error && <Notice tone="error">{error}</Notice>}
         {result && (

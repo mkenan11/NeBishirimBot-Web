@@ -15,7 +15,7 @@ const variants: Record<Variant, string> = {
     "bg-forest-800 text-cream hover:bg-forest-950 hover:shadow-[0_12px_24px_-12px_rgb(15_36_25/0.7)]",
   secondary:
     "border border-forest-800/25 bg-transparent text-forest-800 hover:border-forest-800 hover:bg-forest-800 hover:text-cream hover:shadow-[0_12px_24px_-12px_rgb(15_36_25/0.6)]",
-  onDark: "bg-cream text-forest-900 hover:bg-orange-500 hover:text-forest-950",
+  onDark: "border border-transparent bg-cream text-forest-900 hover:bg-orange-500 hover:text-forest-950",
   onDarkOutline: "border border-cream/35 text-cream hover:border-cream hover:bg-cream hover:text-forest-900",
 };
 

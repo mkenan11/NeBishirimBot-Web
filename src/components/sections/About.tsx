@@ -41,7 +41,7 @@ export function About() {
               href={site.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-forest-800 underline decoration-forest-800/30 underline-offset-4 hover:decoration-forest-800"
+              className="rounded py-1 font-semibold text-forest-800 underline decoration-forest-800/30 underline-offset-4 transition-colors hover:bg-sage hover:decoration-forest-800"
             >
               {site.creator}
             </a>{" "}

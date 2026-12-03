@@ -15,7 +15,7 @@ export default function NotFound() {
   return (
     <>
       <Header />
-      <main id="main" className="relative flex flex-1 items-center overflow-hidden">
+      <main id="main" tabIndex={-1} className="relative outline-none flex flex-1 items-center overflow-hidden">
         <LeafShape aria-hidden className="absolute top-16 -left-16 size-40 -scale-x-100 text-sage" />
         <LeafShape aria-hidden className="absolute -right-10 bottom-10 hidden size-28 text-orange-500 sm:block" />
         <div className="relative mx-auto w-full max-w-2xl px-4 py-24 text-center sm:px-6 md:py-32">

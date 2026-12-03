@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { nav, site } from "@/content/site";
+import { HashLink } from "./HashLink";
 import { GitHubIcon, TelegramIcon } from "./icons";
 
 export function MobileNav() {
@@ -41,9 +42,9 @@ export function MobileNav() {
         <ul className="flex flex-col text-lg text-forest-900">
           {nav.map((item) => (
             <li key={item.href}>
-              <Link href={item.href} onClick={close} className="block border-b border-forest-900/8 py-3.5">
+              <HashLink href={item.href} onClick={close} className="block border-b border-forest-900/8 py-3.5">
                 {item.label}
-              </Link>
+              </HashLink>
             </li>
           ))}
           <li>

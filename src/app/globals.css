@@ -32,14 +32,9 @@
 
 /* Base qaydaları layer daxilindədir ki, utility class-lar (məs. font-sans) onları üstələyə bilsin. */
 @layer base {
+  /* Smooth scroll yalnız menyu linklərindədir (HashLink); fokus və proqram scroll-u dərhal olur. */
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 5rem;
-  }
-
-  /* Klaviatura ilə gəzəndə fokuslanan element dərhal görünsün: smooth scroll yalnız siçan/link keçidləri üçün. */
-  html:has(:focus-visible) {
-    scroll-behavior: auto;
   }
 
   body {
@@ -70,9 +65,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {

@@ -75,7 +75,7 @@ export function Hero() {
           </ul>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[480px]">
+        <div className="relative mx-auto mt-6 w-full max-w-[480px] lg:mt-0">
           {/* Yarpaq kartın arxasındadır: küncdən görünür, mətnin üstünə heç vaxt düşmür. */}
           <LeafShape aria-hidden className="absolute -top-10 -right-8 size-20 text-orange-500 sm:-top-12 sm:-right-10 sm:size-24" />
           <HeroDemo />

@@ -18,7 +18,7 @@ type SectionProps = {
 
 export function Section({ id, tone = "cream", className = "", children, labelledBy }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={`${tones[tone]} relative overflow-hidden ${className}`}>
+    <section id={id} aria-labelledby={labelledBy} className={`${tones[tone]} relative overflow-clip ${className}`}>
       <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">{children}</div>
     </section>
   );
