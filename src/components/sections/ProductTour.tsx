@@ -62,10 +62,6 @@ export function ProductTour() {
     ...item,
     visual: (
       <div className="relative mx-auto flex w-full max-w-[440px] justify-center py-2">
-        <div
-          aria-hidden
-          className="absolute top-1/2 left-1/2 aspect-square w-[94%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sage"
-        />
         <Screenshot shot={shot} className="relative" />
       </div>
     ),

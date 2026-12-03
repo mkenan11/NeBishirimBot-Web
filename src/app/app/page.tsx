@@ -19,9 +19,8 @@ export const metadata: Metadata = {
 
 export default function PantryPage() {
   return (
-    <>
-      <PantryScreen />
+    <PantryScreen>
       <AccountSection />
-    </>
+    </PantryScreen>
   );
 }

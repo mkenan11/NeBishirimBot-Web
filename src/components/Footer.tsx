@@ -21,7 +21,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h2 className="font-sans text-sm font-semibold tracking-wide text-cream uppercase">Linklər</h2>
+          <h2 className="font-sans text-sm font-semibold text-cream">Linklər</h2>
           <ul className="mt-3 space-y-1 text-[15px]">
             <li>
               <a href={site.links.telegram} {...external} className={linkClass}>
@@ -42,7 +42,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h2 className="font-sans text-sm font-semibold tracking-wide text-cream uppercase">Müəllif</h2>
+          <h2 className="font-sans text-sm font-semibold text-cream">Müəllif</h2>
           <ul className="mt-3 space-y-1 text-[15px]">
             <li className="py-1.5 text-cream">{site.creator}</li>
             <li>

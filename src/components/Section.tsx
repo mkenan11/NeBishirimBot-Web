@@ -37,7 +37,7 @@ export function SectionHeading({ id, eyebrow, title, intro, align = "left" }: He
   return (
     <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-xl"}>
       {eyebrow && (
-        <p className="mb-3 text-sm font-semibold tracking-wide text-orange-ink uppercase">{eyebrow}</p>
+        <p className="mb-3 text-[15px] font-medium text-orange-ink">{eyebrow}</p>
       )}
       <h2 id={id} className="text-[2rem] leading-[1.1] font-semibold text-forest-900 sm:text-[2.6rem]">
         {title}

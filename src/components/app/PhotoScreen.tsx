@@ -112,10 +112,12 @@ export function PhotoScreen() {
       />
 
       {phase === "idle" || phase === "done" ? (
+        // Desktopda şəkil sahəsi və məsləhətlər yan-yanadır.
+        <div className="lg:grid lg:grid-cols-[1.4fr_1fr] lg:items-stretch lg:gap-4">
         <button
           type="button"
           onClick={() => input.current?.click()}
-          className="group flex w-full cursor-pointer flex-col items-center gap-3 rounded-3xl border-2 border-dashed border-forest-900/35 bg-white px-6 py-10 text-center shadow-card transition-[border-color,background-color,translate] duration-200 ease-out hover:-translate-y-0.5 hover:border-solid hover:border-forest-700 hover:bg-sage/30 focus-visible:border-solid focus-visible:border-forest-700 motion-reduce:hover:translate-y-0"
+          className="group flex w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-forest-900/35 bg-white px-6 py-10 text-center shadow-card transition-[border-color,background-color,translate] duration-200 ease-out hover:-translate-y-0.5 hover:border-solid hover:border-forest-700 hover:bg-sage/30 focus-visible:border-solid focus-visible:border-forest-700 motion-reduce:hover:translate-y-0"
         >
           <span className="grid size-14 place-items-center rounded-full bg-sage text-forest-800 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-6 motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0">
             <Camera className="size-7" aria-hidden />
@@ -125,10 +127,7 @@ export function PhotoScreen() {
           </span>
           <span className="text-sm text-muted">Hər şəkil ayrıca yoxlanılır. Şəkil yalnız tanıma üçün istifadə olunur.</span>
         </button>
-      ) : null}
-
-      {(phase === "idle" || phase === "done") && (
-        <ul className="mt-4 grid gap-2 text-[15px] text-muted sm:grid-cols-3">
+        <ul className="mt-4 grid gap-2 text-[15px] text-muted sm:grid-cols-3 lg:mt-0 lg:grid-cols-1">
           <li className="rounded-2xl bg-white/70 px-4 py-3">
             <span className="font-semibold text-forest-900">Yaxşı işıq.</span> Gün işığında və ya lampa altında çək.
           </li>
@@ -139,7 +138,8 @@ export function PhotoScreen() {
             <span className="font-semibold text-forest-900">Sən təsdiqlə.</span> Tanınanları yoxlayıb düzəldə bilərsən.
           </li>
         </ul>
-      )}
+        </div>
+      ) : null}
 
       <div className="mt-4 space-y-4" aria-live="polite">
         {error && <Notice tone="error">{error}</Notice>}

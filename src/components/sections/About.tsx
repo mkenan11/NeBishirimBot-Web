@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { site } from "@/content/site";
 import { ButtonLink } from "../Button";
-import { GitHubIcon, LeafShape, TelegramIcon } from "../icons";
+import { GitHubIcon, TelegramIcon } from "../icons";
 import { Section } from "../Section";
 
 const stack = ["Python", "Gemini API", "PostgreSQL", "FastAPI", "Telegram Bot API", "Next.js"];
@@ -12,7 +12,6 @@ export function About() {
     <Section id="haqqinda" tone="beige" labelledBy="about-title" className="border-y border-forest-900/10">
       <div className="grid gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-8">
         <div className="relative overflow-hidden rounded-[28px] bg-forest-800 p-7 text-cream shadow-card sm:p-9">
-          <LeafShape aria-hidden className="absolute -right-6 -bottom-8 size-36 text-forest-700" />
           <span className="relative grid size-12 place-items-center rounded-2xl bg-cream/10 ring-1 ring-cream/15">
             <TelegramIcon className="size-6" />
           </span>
@@ -30,7 +29,7 @@ export function About() {
         </div>
 
         <div className="rounded-[28px] border border-forest-900/12 bg-cream p-7 shadow-card sm:p-9">
-          <p className="text-sm font-semibold tracking-wide text-orange-ink uppercase">Haqqında</p>
+          <p className="text-[15px] font-medium text-orange-ink">Haqqında</p>
           <h2 id="about-title" className="mt-3 text-3xl leading-tight font-semibold text-forest-900">
             Bir gündəlik sualdan yaranıb
           </h2>

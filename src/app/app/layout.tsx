@@ -35,7 +35,7 @@ export default function AppLayout({ children }: LayoutProps<"/app">) {
           </a>
         </div>
       </header>
-      <main id="main" tabIndex={-1} className="mx-auto outline-none w-full max-w-2xl flex-1 px-4 pt-6 pb-28 sm:px-6 md:pb-16">
+      <main id="main" tabIndex={-1} className="mx-auto outline-none w-full max-w-6xl flex-1 px-4 pt-6 pb-28 sm:px-6 md:pb-16">
         {children}
       </main>
       <AppNav variant="bottom" />

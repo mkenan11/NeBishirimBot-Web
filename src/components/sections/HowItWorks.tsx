@@ -1,4 +1,4 @@
-import { Check, Clock, Plus, Soup, Users } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, Clock, Plus, Soup, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import { Section, SectionHeading } from "../Section";
 
@@ -60,10 +60,20 @@ export function HowItWorks() {
     <Section id="nece-isleyir" labelledBy="how-title" className="border-y border-forest-900/10" tone="beige">
       <SectionHeading id="how-title" eyebrow="Necə işləyir?" title="Üç addımda hazır resept" align="center" />
 
-      <ol className="relative mt-12 grid gap-4 md:grid-cols-3 md:gap-6">
+      <ol className="relative mt-12 grid gap-10 md:grid-cols-3 md:gap-6">
         {steps.map(({ title, text, visual }, i) => (
           <li key={title} className="relative flex flex-col rounded-3xl border border-forest-900/12 bg-cream p-6 shadow-card">
-            <span className="font-display text-5xl leading-none font-semibold text-orange-500/80" aria-hidden>
+            {/* Addımlar bir axındır: kartlar arasında ox (mobildə aşağı, desktopda sağa). */}
+            {i < steps.length - 1 && (
+              <span
+                aria-hidden
+                className="absolute -bottom-[38px] left-1/2 z-10 grid size-9 -translate-x-1/2 place-items-center rounded-full bg-orange-500 text-forest-950 shadow-card ring-4 ring-beige md:top-1/2 md:-right-[30px] md:bottom-auto md:left-auto md:translate-x-0 md:-translate-y-1/2"
+              >
+                <ArrowDown className="size-4 md:hidden" />
+                <ArrowRight className="hidden size-4 md:block" />
+              </span>
+            )}
+            <span className="font-display text-7xl leading-none font-semibold text-orange-500/80" aria-hidden>
               {i + 1}
             </span>
             <div aria-hidden className="mt-4 flex min-h-[72px] flex-wrap content-start items-start gap-1.5">

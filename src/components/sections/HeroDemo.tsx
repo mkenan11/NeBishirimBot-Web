@@ -38,7 +38,7 @@ export function HeroDemo() {
               type="button"
               aria-pressed={on}
               onClick={() => toggle(item)}
-              className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-[background-color,border-color,color,translate,scale] duration-200 ease-out hover:-translate-y-0.5 active:scale-95 motion-reduce:hover:translate-y-0 ${
+              className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-[background-color,border-color,color,scale] duration-200 ease-out active:scale-95 motion-reduce:active:scale-100 ${
                 on
                   ? "border-forest-800 bg-forest-800 text-cream hover:border-forest-950 hover:bg-forest-950"
                   : "border-forest-900/20 bg-cream text-forest-800 hover:border-forest-800 hover:bg-sage"
@@ -53,7 +53,7 @@ export function HeroDemo() {
 
       <div className="mt-5 flex items-center gap-3">
         <span className="h-px flex-1 bg-forest-900/12" />
-        <span className="text-xs font-semibold tracking-wide text-orange-ink uppercase">Nə bişirim?</span>
+        <span className="text-sm font-medium text-orange-ink">Nə bişirim?</span>
         <span className="h-px flex-1 bg-forest-900/12" />
       </div>
 
@@ -62,9 +62,7 @@ export function HeroDemo() {
           results.map((recipe) => (
             <li
               key={recipe.name}
-              className={`flex items-center gap-3 ${touched ? "animate-recipe-in" : ""} rounded-2xl border border-l-4 border-forest-900/12 bg-cream px-3 py-3 sm:px-4 ${
-                recipe.missing.length ? "border-l-orange-500" : "border-l-forest-600"
-              }`}
+              className={`flex items-center gap-3 ${touched ? "animate-recipe-in" : ""} rounded-2xl border border-forest-900/12 bg-cream px-3 py-3 sm:px-4`}
             >
               <DishTile icon={recipe.icon} missing={recipe.missing.length > 0} />
               <div className="min-w-0 flex-1">
@@ -90,8 +88,8 @@ export function HeroDemo() {
       </ul>
 
       <Link
-        href="/app"
-        className="group mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-orange-500 font-semibold text-forest-950 transition-[background-color,color,box-shadow,translate] duration-200 ease-out hover:-translate-y-0.5 hover:bg-forest-900 hover:text-cream hover:shadow-[0_12px_24px_-12px_rgb(15_36_25/0.7)] active:translate-y-0 motion-reduce:hover:translate-y-0"
+        href={selected.length ? `/app?add=${encodeURIComponent(selected.join(","))}` : "/app"}
+        className="group mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-orange-500 font-semibold text-forest-950 transition-[background-color,color,scale] duration-200 ease-out hover:bg-forest-900 hover:text-cream active:scale-[0.98] motion-reduce:active:scale-100"
       >
         Öz ərzaqlarınla sına
         <ArrowRight className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0" aria-hidden />
@@ -113,20 +111,18 @@ function DishTile({ icon, missing }: { icon: DishIcon; missing: boolean }) {
   );
 }
 
-/** Kartın küncündəki qazan: üstündən buxar qalxır. Saytın "bişirmə" ideyasının imzası; reduced motion-da dayanır. */
+/** Kartın küncündəki qazan: üstündə sakit buxar xətləri. Saytın "bişirmə" ideyasının imzası. */
 function SteamingPot() {
   return (
     <div aria-hidden className="absolute -top-6 left-5 sm:left-6">
       <svg viewBox="0 0 48 40" className="absolute -top-9 left-0 h-10 w-12 text-forest-900/35" fill="none">
-        {[10, 24, 38].map((x, i) => (
+        {[10, 24, 38].map((x) => (
           <path
             key={x}
             d={`M${x} 38c-4-5 4-9 0-14s4-9 0-14`}
             stroke="currentColor"
             strokeWidth="2.5"
             strokeLinecap="round"
-            className="animate-steam motion-reduce:animate-none"
-            style={{ animationDelay: `${i * 0.7}s` }}
           />
         ))}
       </svg>

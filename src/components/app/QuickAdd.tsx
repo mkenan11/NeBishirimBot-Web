@@ -1,7 +1,7 @@
 "use client";
 
 import { Apple, Carrot, ChevronDown, CookingPot, Drumstick, Milk, Plus, Wheat, type LucideIcon } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { Pantry } from "@/lib/api";
 
 // Kateqoriya adları botdan gəlir; ikon yalnız görünüş üçündür (tanınmayan ad ikonsuz göstərilir).
@@ -28,6 +28,10 @@ export function QuickAdd({
   onAdd: (name: string) => void;
 }) {
   const [open, setOpen] = useState(false);
+  // Panel mobil və desktop üçün iki dəfə render olunur: id-lər unikal qalsın.
+  const uid = useId();
+  const titleId = `quick-title-${uid}`;
+  const groupsId = `quick-groups-${uid}`;
   const all = pantry.suggestions ?? [];
   if (!all.length) return null;
 
@@ -50,10 +54,10 @@ export function QuickAdd({
   );
 
   return (
-    <section aria-labelledby="quick-title" className="mt-5 rounded-3xl border border-forest-900/12 bg-sage/60 p-4">
+    <section aria-labelledby={titleId} className="mt-5 rounded-3xl border border-forest-900/12 bg-sage/60 p-4">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h2 id="quick-title" className="font-sans text-sm font-semibold tracking-normal text-forest-900">
+          <h2 id={titleId} className="font-sans text-sm font-semibold tracking-normal text-forest-900">
             Tez əlavə et
           </h2>
           <p className="text-xs text-muted">Yazmadan, bir toxunuşla</p>
@@ -62,7 +66,7 @@ export function QuickAdd({
           <button
             type="button"
             aria-expanded={open}
-            aria-controls="quick-groups"
+            aria-controls={groupsId}
             onClick={() => setOpen((value) => !value)}
             className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-white px-3 text-sm font-semibold text-forest-800 shadow-card transition-[background-color,color,translate] duration-200 hover:-translate-y-px hover:bg-forest-800 hover:text-cream motion-reduce:hover:translate-y-0"
           >
@@ -73,7 +77,7 @@ export function QuickAdd({
       </div>
 
       {open ? (
-        <div id="quick-groups" className="mt-4 space-y-4">
+        <div id={groupsId} className="mt-4 space-y-4">
           {groups.map((group) => {
             const Icon = ICONS[group.name];
             return (

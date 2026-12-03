@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowUp, Camera, Check, UtensilsCrossed, X } from "lucide-react";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { api, ApiError, type Pantry, type PantryItem, type TextResult } from "@/lib/api";
 import { QuickAdd, QuickAddSkeleton } from "./QuickAdd";
 import { Button, Notice, ScreenTitle, Stat } from "./ui";
@@ -19,20 +19,38 @@ function summarize(result: TextResult): string[] {
   return lines;
 }
 
-export function PantryScreen() {
+/**
+ * «Ərzaqlarım». Desktopda iki sütun: solda giriş və siyahı, sağda «Tez əlavə et» və «Nə bişirim?».
+ * Landing demosundan gələndə (`/app?add=Kartof,Yumurta`) seçilmiş ərzaqlar bir toxunuşla əlavə olunur.
+ */
+export function PantryScreen({ children }: { children?: ReactNode }) {
   const [pantry, setPantry] = useState<Pantry | null>(null);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<Message | null>(null);
-  const [pending, setPending] = useState<{ names: string[]; selected: Set<string> } | null>(null);
+  const [pending, setPending] = useState<{ kind: "unknown" | "demo"; names: string[]; selected: Set<string> } | null>(null);
   const [editing, setEditing] = useState<{ id: number; name: string } | null>(null);
   const [undo, setUndo] = useState<string | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
 
   useEffect(() => {
+    // Landing demosunda seçilənlər: URL-dən oxunur, sonra URL təmizlənir (yeniləmədə təkrar soruşulmasın).
+    const fromDemo = new URLSearchParams(window.location.search)
+      .get("add")
+      ?.split(",")
+      .map((name) => name.trim())
+      .filter(Boolean)
+      .slice(0, 12);
+    if (fromDemo?.length) window.history.replaceState(null, "", "/app");
+
     api
       .pantry()
-      .then(setPantry)
+      .then((data) => {
+        setPantry(data);
+        const have = new Set(data.items.map((item) => item.name.toLocaleLowerCase("az")));
+        const fresh = (fromDemo ?? []).filter((name) => !have.has(name.toLocaleLowerCase("az")));
+        if (fresh.length) setPending({ kind: "demo", names: fresh, selected: new Set(fresh) });
+      })
       .catch((error: ApiError) => {
         setPantry({ items: [] });
         setMessage({ tone: "error", lines: [error.message] });
@@ -60,7 +78,7 @@ export function PantryScreen() {
     setText("");
     const lines = summarize(result);
     if (result.unknown.length) {
-      setPending({ names: result.unknown, selected: new Set(result.unknown) });
+      setPending({ kind: "unknown", names: result.unknown, selected: new Set(result.unknown) });
     } else if (!lines.length) {
       lines.push("Ərzaq müəyyən edə bilmədim. Məsələn: Kartof, yumurta, soğan");
     }
@@ -123,7 +141,8 @@ export function PantryScreen() {
   const count = items?.length ?? 0;
 
   return (
-    <>
+    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:gap-8">
+      <div className="min-w-0">
       <ScreenTitle
         title="Ərzaqlarım"
         subtitle="Evdə olanları əlavə et, sonra resept tap."
@@ -167,7 +186,9 @@ export function PantryScreen() {
       </form>
       <p className="mt-2 px-4 text-xs text-muted">Vergüllə ayır, hərf səhvlərini özümüz düzəldirik.</p>
 
-      {pantry ? <QuickAdd pantry={pantry} busy={busy} onAdd={quickAdd} /> : <QuickAddSkeleton />}
+      <div className="lg:hidden">
+        {pantry ? <QuickAdd pantry={pantry} busy={busy} onAdd={quickAdd} /> : <QuickAddSkeleton />}
+      </div>
 
       <div className="mt-4 space-y-3 empty:hidden" aria-live="polite">
         {message && (
@@ -180,7 +201,11 @@ export function PantryScreen() {
 
         {pending && (
           <div className="rounded-3xl border border-forest-900/15 bg-beige p-4 sm:p-5">
-            <p className="font-semibold text-forest-900">Bu adları tanımadım. Yenə də əlavə edilsin?</p>
+            <p className="font-semibold text-forest-900">
+              {pending.kind === "demo"
+                ? "Ana səhifədə seçdiklərin. Siyahına əlavə edilsin?"
+                : "Bu adları tanımadım. Yenə də əlavə edilsin?"}
+            </p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {pending.names.map((name) => {
                 const checked = pending.selected.has(name);
@@ -344,7 +369,7 @@ export function PantryScreen() {
       </section>
 
       {count > 0 && (
-        <div className="sticky bottom-24 mt-8 md:bottom-6">
+        <div className="sticky bottom-24 mt-8 md:bottom-6 lg:hidden">
           <Link
             href="/app/recipes?start=1"
             className="flex min-h-14 items-center justify-center gap-2 rounded-full bg-orange-500 font-semibold text-forest-950 shadow-lg shadow-forest-950/25 transition-colors hover:bg-orange-600"
@@ -355,6 +380,37 @@ export function PantryScreen() {
           </Link>
         </div>
       )}
-    </>
+
+      {children}
+      </div>
+
+      {/* Desktop: sağ sütun ekranı doldurur, boş kətan qalmır. */}
+      <aside
+        aria-label="Tez əlavə et və resept"
+        className="hidden space-y-4 lg:sticky lg:top-24 lg:block [&>div]:mt-0 [&>section]:mt-0"
+      >
+        {pantry ? <QuickAdd pantry={pantry} busy={busy} onAdd={quickAdd} /> : <QuickAddSkeleton />}
+        <div className="rounded-[28px] border border-forest-900/15 bg-white p-6 shadow-phone">
+          <p className="text-xs font-semibold tracking-wide text-orange-ink uppercase">Nə bişirim?</p>
+          <p className="mt-2 font-display text-3xl leading-tight font-semibold text-forest-900">
+            {items === null ? "…" : `${count} ərzaq`}
+          </p>
+          <p className="mt-2 text-[15px] leading-relaxed text-muted">
+            AI siyahındakılara uyğun 5 resept seçəcək: hazırlanma vaxtı, çatışmayan ərzaqlar və addımlarla.
+          </p>
+          {count > 0 ? (
+            <Link
+              href="/app/recipes?start=1"
+              className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-orange-500 font-semibold text-forest-950 transition-[background-color,color,box-shadow,translate] duration-200 ease-out hover:-translate-y-0.5 hover:bg-forest-900 hover:text-cream hover:shadow-[0_12px_24px_-12px_rgb(15_36_25/0.7)] motion-reduce:hover:translate-y-0"
+            >
+              <UtensilsCrossed className="size-5" aria-hidden />
+              Resept tap
+            </Link>
+          ) : (
+            <p className="mt-5 rounded-2xl bg-cream px-4 py-3 text-sm text-muted">Əvvəl siyahına ən azı bir ərzaq əlavə et.</p>
+          )}
+        </div>
+      </aside>
+    </div>
   );
 }

@@ -41,7 +41,7 @@ function Block({ id, title, children }: { id: string; title: string; children: R
 export default function PrivacyPage() {
   return (
     <article className="mx-auto max-w-3xl px-4 pt-12 pb-20 sm:px-6 md:pt-16">
-      <p className="text-sm font-semibold tracking-wide text-orange-ink uppercase">Məxfilik</p>
+      <p className="text-[15px] font-medium text-orange-ink">Məxfilik</p>
       <h1 className="mt-3 text-4xl leading-tight font-semibold text-forest-900 sm:text-5xl">Məxfilik siyasəti</h1>
       <p className="mt-4 text-sm text-muted">Son yenilənmə: {UPDATED}</p>
 
