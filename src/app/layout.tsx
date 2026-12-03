@@ -6,12 +6,16 @@ import "./globals.css";
 const onest = Onest({
   variable: "--font-onest",
   subsets: ["latin", "latin-ext"],
+  display: "swap",
 });
 
+// Başlıqlar yalnız 600 çəkidə işlənir: statik 600 faylı dəyişkən fontdan (SOFT/opsz oxları ilə) ~3 dəfə kiçikdir.
+// latin-ext Azərbaycan hərfləri üçün mütləqdir (ə, ş, ğ, ç, ö, ü, ı, İ).
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin", "latin-ext"],
-  axes: ["SOFT", "opsz"],
+  weight: "600",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -34,11 +38,10 @@ export const metadata: Metadata = {
     "ərzaq",
     "AI",
   ],
-  alternates: { canonical: "/" },
+  // canonical və og:url hər səhifənin özündədir: kökdə olsa, 404 və /app ana səhifəni canonical göstərir.
   openGraph: {
     type: "website",
     locale: site.locale,
-    url: "/",
     siteName: site.name,
     title: site.title,
     description: site.description,

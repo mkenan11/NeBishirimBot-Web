@@ -13,10 +13,14 @@ const DISH: Record<DishIcon, LucideIcon> = { egg: EggFried, soup: Soup, chicken:
  */
 export function HeroDemo() {
   const [selected, setSelected] = useState<string[]>(["Kartof", "Yumurta", "Soğan"]);
+  // İlk açılışda kartlar dərhal yerində olur (Speed Index); animasiya yalnız istifadəçi seçim edəndən sonra.
+  const [touched, setTouched] = useState(false);
   const results = matchRecipes(selected);
 
-  const toggle = (item: string) =>
+  const toggle = (item: string) => {
+    setTouched(true);
     setSelected((list) => (list.includes(item) ? list.filter((x) => x !== item) : [...list, item]));
+  };
 
   return (
     <div className="relative rounded-[28px] border border-forest-900/15 bg-white p-5 shadow-phone sm:p-6">
@@ -58,7 +62,7 @@ export function HeroDemo() {
           results.map((recipe) => (
             <li
               key={recipe.name}
-              className={`flex animate-recipe-in items-center gap-3 rounded-2xl border border-l-4 border-forest-900/12 bg-cream px-3 py-3 sm:px-4 ${
+              className={`flex items-center gap-3 ${touched ? "animate-recipe-in" : ""} rounded-2xl border border-l-4 border-forest-900/12 bg-cream px-3 py-3 sm:px-4 ${
                 recipe.missing.length ? "border-l-orange-500" : "border-l-forest-600"
               }`}
             >

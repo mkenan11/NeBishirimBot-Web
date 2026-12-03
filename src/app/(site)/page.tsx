@@ -3,7 +3,21 @@ import { FinalCta } from "@/components/sections/FinalCta";
 import { Hero } from "@/components/sections/Hero";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { ProductTour } from "@/components/sections/ProductTour";
+import type { Metadata } from "next";
 import { site } from "@/content/site";
+
+// openGraph obyekt kimi tam əvəz olunur, ona görə əsas sahələr burada da verilir.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: site.locale,
+    url: "/",
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+  },
+};
 
 const jsonLd = {
   "@context": "https://schema.org",
