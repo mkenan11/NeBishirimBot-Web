@@ -2,17 +2,27 @@
 // Demo AI çağırmır; real axtarış /app-dadır.
 export const DEMO_INGREDIENTS = ["Kartof", "Yumurta", "Soğan", "Pomidor", "Makaron", "Pendir", "Toyuq", "Düyü"];
 
-export type DemoRecipe = { name: string; minutes: number; method: string; uses: string[]; extra?: string[] };
+/** Reseptin yanında göstərilən ikon (yalnız görünüş üçün). */
+export type DishIcon = "egg" | "soup" | "chicken" | "pot";
+
+export type DemoRecipe = {
+  name: string;
+  minutes: number;
+  method: string;
+  uses: string[];
+  extra?: string[];
+  icon: DishIcon;
+};
 
 export const DEMO_RECIPES: DemoRecipe[] = [
-  { name: "Pomidor yumurta", minutes: 15, method: "Tavada qovurma", uses: ["Pomidor", "Yumurta", "Soğan"] },
-  { name: "Kartof şorbası", minutes: 40, method: "Qaynatma", uses: ["Kartof", "Soğan"] },
-  { name: "Pendirli makaron", minutes: 20, method: "Qaynatma", uses: ["Makaron", "Pendir"] },
-  { name: "Toyuqlu düyü şorbası", minutes: 45, method: "Qaynatma", uses: ["Toyuq", "Düyü", "Soğan"] },
-  { name: "Soğanlı omlet", minutes: 15, method: "Tavada", uses: ["Yumurta", "Soğan"] },
-  { name: "Kartof püresi və toyuq", minutes: 45, method: "Qaynatma və qızartma", uses: ["Kartof", "Toyuq"], extra: ["Kərə yağı"] },
-  { name: "Toyuqlu makaron", minutes: 35, method: "Qazanda", uses: ["Toyuq", "Makaron", "Pomidor"] },
-  { name: "Pendirli kartof qratin", minutes: 50, method: "Sobada", uses: ["Kartof", "Pendir"], extra: ["Süd"] },
+  { name: "Pomidor yumurta", minutes: 15, method: "Tavada qovurma", uses: ["Pomidor", "Yumurta", "Soğan"], icon: "egg" },
+  { name: "Kartof şorbası", minutes: 40, method: "Qaynatma", uses: ["Kartof", "Soğan"], icon: "soup" },
+  { name: "Pendirli makaron", minutes: 20, method: "Qaynatma", uses: ["Makaron", "Pendir"], icon: "pot" },
+  { name: "Toyuqlu düyü şorbası", minutes: 45, method: "Qaynatma", uses: ["Toyuq", "Düyü", "Soğan"], icon: "soup" },
+  { name: "Soğanlı omlet", minutes: 15, method: "Tavada", uses: ["Yumurta", "Soğan"], icon: "egg" },
+  { name: "Kartof püresi və toyuq", minutes: 45, method: "Qaynatma və qızartma", uses: ["Kartof", "Toyuq"], extra: ["Kərə yağı"], icon: "chicken" },
+  { name: "Toyuqlu makaron", minutes: 35, method: "Qazanda", uses: ["Toyuq", "Makaron", "Pomidor"], icon: "chicken" },
+  { name: "Pendirli kartof qratin", minutes: 50, method: "Sobada", uses: ["Kartof", "Pendir"], extra: ["Süd"], icon: "pot" },
 ];
 
 /** Seçilmiş ərzaqlara ən uyğun 3 nümunə resept: çatışmayan ən çox 2 ərzaq. */

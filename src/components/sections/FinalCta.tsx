@@ -12,7 +12,7 @@ export function FinalCta() {
           Bu gün nə bişirəcəyini tap.
         </h2>
         <p className="mx-auto mt-5 max-w-md text-lg text-cream/75">
-          Evdə olanları yaz, qalanını {site.name} təklif etsin — brauzerdə və ya Telegram-da.
+          Evdə olanları yaz, qalanını {site.name} təklif etsin: brauzerdə və ya Telegram-da.
         </p>
         <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
           <ButtonLink href="/app" variant="onDark">

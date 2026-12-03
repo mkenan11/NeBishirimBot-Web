@@ -56,24 +56,24 @@ export default function PrivacyPage() {
           <p>Bot aşağıdakıları PostgreSQL verilənlər bazasında (Neon) saxlayır:</p>
           <ul>
             <li>
-              <strong>Telegram istifadəçi ID-n</strong> — məlumatlarını səninlə əlaqələndirmək üçün.
+              <strong>Telegram istifadəçi ID-n</strong>: məlumatlarını səninlə əlaqələndirmək üçün.
             </li>
             <li>
-              <strong>Ərzaqların</strong> — siyahına əlavə etdiyin və təsdiqlədiyin məhsullar.
+              <strong>Ərzaqların</strong>: siyahına əlavə etdiyin və təsdiqlədiyin məhsullar.
             </li>
             <li>
-              <strong>Seçilmiş reseptlərin</strong> — «⭐ Seçilmişlərə əlavə et» ilə saxladıqların.
+              <strong>Seçilmiş reseptlərin</strong>: «⭐ Seçilmişlərə əlavə et» ilə saxladıqların.
             </li>
             <li>
-              <strong>Sessiya və seçimlər</strong> — botun söhbətdə harada qaldığını, son resept siyahısını, vaxt və
+              <strong>Sessiya və seçimlər</strong>: botun söhbətdə harada qaldığını, son resept siyahısını, vaxt və
               nəfər seçimlərini yadda saxlamaq üçün.
             </li>
             <li>
-              <strong>Alış-veriş siyahısı</strong> — bu bölmə menyudan çıxarılıb, amma əvvəl yaradılmış siyahılar
+              <strong>Alış-veriş siyahısı</strong>: bu bölmə menyudan çıxarılıb, amma əvvəl yaradılmış siyahılar
               saxlanılır.
             </li>
             <li>
-              <strong>Texniki yeniləmə qeydləri</strong> — eyni Telegram mesajının iki dəfə emal olunmaması üçün yeniləmə
+              <strong>Texniki yeniləmə qeydləri</strong>: eyni Telegram mesajının iki dəfə emal olunmaması üçün yeniləmə
               ID-si, statusu və vaxtı.
             </li>
           </ul>
@@ -83,19 +83,19 @@ export default function PrivacyPage() {
         <Block id="xarici-xidmetler" title="Hansı xarici xidmətlərdən istifadə olunur?">
           <ul>
             <li>
-              <strong>Telegram</strong> — botla bütün yazışma Telegram üzərindən gedir. Mesajların və söhbət
+              <strong>Telegram</strong>: botla bütün yazışma Telegram üzərindən gedir. Mesajların və söhbət
               tarixçəsinin Telegram tərəfindən işlənməsinə Telegram-ın öz qaydaları tətbiq olunur.
             </li>
             <li>
-              <strong>Google Gemini API</strong> — şəkil göndərəndə ərzaqları tanımaq üçün həmin şəkil, resept
+              <strong>Google Gemini API</strong>: şəkil göndərəndə ərzaqları tanımaq üçün həmin şəkil, resept
               istəyəndə isə sorğu üçün lazım olan ərzaq siyahısı və seçimlər Google Gemini xidmətinə göndərilə bilər.
               Bu məlumatların Google tərəfindən işlənməsinə Google-un öz qaydaları tətbiq olunur.
             </li>
             <li>
-              <strong>Neon</strong> — yuxarıda sadalanan məlumatların saxlandığı PostgreSQL bazası.
+              <strong>Neon</strong>: yuxarıda sadalanan məlumatların saxlandığı PostgreSQL bazası.
             </li>
             <li>
-              <strong>Upstash QStash</strong> — Telegram-dan gələn yeniləmələr emal olunmazdan əvvəl bu növbə xidmətindən
+              <strong>Upstash QStash</strong>: Telegram-dan gələn yeniləmələr emal olunmazdan əvvəl bu növbə xidmətindən
               keçir.
             </li>
           </ul>
@@ -116,10 +116,10 @@ export default function PrivacyPage() {
           <p>Bu əməliyyatla silinməyənlər:</p>
           <ul>
             <li>
-              İstifadəçi ID-si olmayan texniki yeniləmə qeydləri — eyni mesajın təkrar emalının qarşısını almaq üçün
+              İstifadəçi ID-si olmayan texniki yeniləmə qeydləri. Onlar eyni mesajın təkrar emalının qarşısını almaq üçün
               qalır.
             </li>
-            <li>Telegram söhbət tarixçəsi — onu Telegram-da özün silə bilərsən.</li>
+            <li>Telegram söhbət tarixçəsi. Onu Telegram-da özün silə bilərsən.</li>
             <li>Xarici xidmətlərin (məsələn, Google) öz qeydləri.</li>
           </ul>
           <p>
@@ -154,7 +154,7 @@ export default function PrivacyPage() {
             </li>
             <li>
               Cookie-ni silsən və ya başqa cihazdan girsən, əvvəlki siyahın görünməyəcək. Bütün web məlumatlarını{" "}
-              <Link href="/app" className="font-semibold text-forest-800 underline underline-offset-4">
+              <Link href="/app" className="rounded py-1 font-semibold text-forest-800 underline underline-offset-4 transition-colors hover:bg-sage hover:decoration-2">
                 Ərzaqlarım
               </Link>{" "}
               səhifəsinin altındakı «Bütün məlumatlarımı sil» ilə silə bilərsən.
@@ -166,11 +166,11 @@ export default function PrivacyPage() {
         <Block id="elaqe" title="Dəyişikliklər və əlaqə">
           <p>
             Bot yeniləndikcə bu səhifə də dəyişə bilər; son yenilənmə tarixi yuxarıda göstərilir. Sualın varsa,{" "}
-            <a href={site.links.linkedin} {...external} className="font-semibold text-forest-800 underline underline-offset-4">
+            <a href={site.links.linkedin} {...external} className="rounded py-1 font-semibold text-forest-800 underline underline-offset-4 transition-colors hover:bg-sage hover:decoration-2">
               LinkedIn
             </a>{" "}
             vasitəsilə {site.creator} ilə əlaqə saxla və ya{" "}
-            <a href={site.links.github} {...external} className="font-semibold text-forest-800 underline underline-offset-4">
+            <a href={site.links.github} {...external} className="rounded py-1 font-semibold text-forest-800 underline underline-offset-4 transition-colors hover:bg-sage hover:decoration-2">
               GitHub repository-sinə
             </a>{" "}
             bax.
@@ -179,7 +179,7 @@ export default function PrivacyPage() {
       </div>
 
       <p className="mt-14">
-        <Link href="/" className="font-semibold text-forest-800 underline underline-offset-4">
+        <Link href="/" className="rounded py-1 font-semibold text-forest-800 underline underline-offset-4 transition-colors hover:bg-sage hover:decoration-2">
           ← Ana səhifəyə qayıt
         </Link>
       </p>

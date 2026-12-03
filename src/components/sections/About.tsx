@@ -35,7 +35,7 @@ export function About() {
             Bir gündəlik sualdan yaranıb
           </h2>
           <p className="mt-4 leading-relaxed text-muted">
-            «Evdə bunlar var, nə bişirim?» — {site.name} bu suala praktik cavab vermək üçün hazırlanıb: ərzaqlarını
+            «Evdə bunlar var, nə bişirim?» {site.name} bu suala praktik cavab vermək üçün hazırlanıb: ərzaqlarını
             əlavə edirsən, AI onlara uyğun reseptləri Azərbaycan dilində təklif edir. Layihəni{" "}
             <a
               href={site.links.linkedin}

@@ -10,12 +10,12 @@ import { Button, Notice, ScreenTitle } from "./ui";
 const MODES: { value: Mode; label: string }[] = [
   { value: "all", label: "Hamısı" },
   { value: "owned", label: "Yalnız evdəkilər" },
-  { value: "extra", label: "+1–2 ərzaqla" },
+  { value: "extra", label: "+1-2 ərzaqla" },
 ];
 const TIMES = [
   { value: 0, label: "Hər vaxt" },
   { value: 45, label: "≤45 dəq" },
-  { value: 90, label: "46–90 dəq" },
+  { value: 90, label: "46-90 dəq" },
 ];
 const SERVINGS = [1, 2, 4];
 const GROUPS = [

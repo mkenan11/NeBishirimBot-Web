@@ -30,7 +30,7 @@ export function AccountSection() {
       <p className="mt-1.5 leading-relaxed">
         Qeydiyyat yoxdur: siyahın bu brauzerə bağlıdır. Cookie-ləri silsən və ya başqa cihazdan girsən, siyahı
         görünməyəcək. Ətraflı:{" "}
-        <Link href="/privacy" className="font-medium text-forest-800 underline underline-offset-4">
+        <Link href="/privacy" className="-my-1 inline-block rounded py-1 font-medium text-forest-800 underline underline-offset-4 transition-colors hover:bg-sage hover:decoration-2">
           Məxfilik siyasəti
         </Link>
         .
@@ -64,7 +64,7 @@ export function AccountSection() {
         <button
           type="button"
           onClick={() => setStep("confirm")}
-          className="mt-2 font-medium text-[#a3261a] underline-offset-4 hover:underline"
+          className="mt-2 inline-flex min-h-10 items-center rounded-full px-3 -ml-3 font-medium text-[#a3261a] underline-offset-4 transition-colors hover:bg-[#a3261a]/8 hover:underline"
         >
           Bütün məlumatlarımı sil
         </button>

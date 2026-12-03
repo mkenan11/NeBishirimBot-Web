@@ -27,7 +27,7 @@ export function AiWaiting({ kind = "search", cards = 3 }: { kind?: keyof typeof 
       <p className="flex items-center gap-2 rounded-2xl bg-sage px-4 py-3 font-medium text-forest-900">
         <Sparkles className="size-4 shrink-0 animate-pulse text-orange-ink" aria-hidden />
         {steps[step]}
-        <span className="ml-auto text-xs font-normal text-muted">5–20 san</span>
+        <span className="ml-auto text-xs font-normal text-muted">5-20 san</span>
       </p>
       {Array.from({ length: cards }, (_, i) => (
         <div

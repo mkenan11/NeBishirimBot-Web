@@ -1,6 +1,6 @@
 import { ArrowRight, Camera, ShieldCheck, Sparkles } from "lucide-react";
 import { site } from "@/content/site";
-import { ButtonLink } from "../Button";
+import { arrowClass, ButtonLink } from "../Button";
 import { LeafShape, TelegramIcon } from "../icons";
 import { HeroDemo } from "./HeroDemo";
 
@@ -29,20 +29,29 @@ export function Hero() {
                 preserveAspectRatio="none"
                 className="absolute -bottom-2 left-0 h-3 w-full text-orange-500"
               >
-                <path d="M3 11c60-7 140-10 294-4" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+                <path
+                  d="M3 11c60-7 140-10 294-4"
+                  pathLength={1}
+                  strokeDasharray="1"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  className="animate-draw motion-reduce:animate-none"
+                />
               </svg>
             </span>
           </h1>
 
           <p className="mt-7 max-w-lg text-lg leading-relaxed text-muted sm:text-xl">
-            Ərzaqlarını yaz və ya şəklini çək — {site.name} onlarla hazırlaya biləcəyin reseptləri, çatışmayanları və
+            Ərzaqlarını yaz və ya şəklini çək. {site.name} onlarla hazırlaya biləcəyin reseptləri, çatışmayanları və
             addımları göstərir.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/app">
               İndi sına
-              <ArrowRight className="size-[18px]" aria-hidden />
+              <ArrowRight className={`size-[18px] ${arrowClass}`} aria-hidden />
             </ButtonLink>
             <ButtonLink href={site.links.telegram} variant="secondary">
               <TelegramIcon className="size-[18px]" />

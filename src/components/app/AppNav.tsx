@@ -40,8 +40,8 @@ function NavList({ variant, pathname }: { variant: Variant; pathname: string }) 
                 <Link
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[15px] font-medium transition-colors ${
-                    active ? "bg-forest-800 text-cream" : "text-muted hover:bg-forest-900/5 hover:text-forest-900"
+                  className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[15px] font-medium transition-[background-color,color,translate] duration-200 hover:-translate-y-px ${
+                    active ? "bg-forest-800 text-cream hover:bg-forest-950" : "text-muted hover:bg-sage hover:text-forest-900"
                   }`}
                 >
                   <Icon className="size-4" aria-hidden />
@@ -68,11 +68,11 @@ function NavList({ variant, pathname }: { variant: Variant; pathname: string }) 
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium ${
+                className={`group flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium ${
                   active ? "text-forest-900" : "text-muted"
                 }`}
               >
-                <span className={`grid h-7 w-12 place-items-center rounded-full ${active ? "bg-sage" : ""}`}>
+                <span className={`grid h-7 w-12 place-items-center rounded-full transition-colors ${active ? "bg-sage" : "group-hover:bg-forest-900/8"}`}>
                   <Icon className="size-5" aria-hidden />
                 </span>
                 {label}

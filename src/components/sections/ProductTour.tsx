@@ -7,7 +7,7 @@ const tour: (Omit<TourItem, "visual"> & { shot: ScreenshotKey })[] = [
   {
     id: "pantry",
     tab: "Ərzaqlarım",
-    title: "Evdə nə var — hamısı bir siyahıda",
+    title: "Evdə nə var, hamısı bir siyahıda",
     points: [
       "Yaz və ya «Tez əlavə et»-dən bir toxunuşla seç",
       "Hərf səhvləri avtomatik düzəlir: kelem → Kələm",
@@ -31,7 +31,7 @@ const tour: (Omit<TourItem, "visual"> & { shot: ScreenshotKey })[] = [
     tab: "Resept təklifləri",
     title: "Evdəkilərə uyğun 5 resept",
     points: [
-      "Yalnız evdəkilərlə, yoxsa 1–2 əlavə ərzaqla",
+      "Yalnız evdəkilərlə, yoxsa 1-2 əlavə ərzaqla",
       "Hazırlanma vaxtı və 1, 2 və ya 4 nəfər seçimi",
       "Çatışmayan ərzaqlar hər reseptin yanında görünür",
     ],

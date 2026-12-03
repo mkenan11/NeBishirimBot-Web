@@ -56,7 +56,7 @@ export function QuickAdd({
           <h2 id="quick-title" className="font-sans text-sm font-semibold tracking-normal text-forest-900">
             Tez əlavə et
           </h2>
-          <p className="text-xs text-muted">Yazmadan — bir toxunuşla</p>
+          <p className="text-xs text-muted">Yazmadan, bir toxunuşla</p>
         </div>
         {all.length > popular.length && (
           <button
@@ -91,5 +91,28 @@ export function QuickAdd({
         <ul className="mt-3 flex flex-wrap gap-2">{popular.map(chip)}</ul>
       )}
     </section>
+  );
+}
+
+/**
+ * Ərzaqlar yüklənənə qədər «Tez əlavə et» panelinin yerini tutur. Panel sonradan peyda olub
+ * siyahını aşağı itələməsin deyə (CLS) eyni quruluşdadır: başlıq + ~10 çip.
+ */
+export function QuickAddSkeleton() {
+  return (
+    <div aria-hidden className="mt-5 rounded-3xl border border-forest-900/12 bg-sage/60 p-4">
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <div className="h-5 w-28 rounded bg-forest-900/10" />
+          <div className="mt-1 h-4 w-40 rounded bg-forest-900/8" />
+        </div>
+        <div className="h-9 w-24 rounded-full bg-white/70" />
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {[84, 76, 92, 70, 88, 80, 96, 74, 86, 78].map((w, i) => (
+          <span key={i} className="h-9 animate-pulse rounded-full bg-white/70" style={{ width: w }} />
+        ))}
+      </div>
+    </div>
   );
 }

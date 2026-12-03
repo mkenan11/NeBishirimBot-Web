@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowUp, Camera, Check, UtensilsCrossed, X } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { api, ApiError, type Pantry, type PantryItem, type TextResult } from "@/lib/api";
-import { QuickAdd } from "./QuickAdd";
+import { QuickAdd, QuickAddSkeleton } from "./QuickAdd";
 import { Button, Notice, ScreenTitle, Stat } from "./ui";
 
 type Message = { tone: "info" | "error" | "success"; lines: string[] };
@@ -165,9 +165,9 @@ export function PantryScreen() {
           <ArrowUp className="size-5" aria-hidden />
         </button>
       </form>
-      <p className="mt-2 px-4 text-xs text-muted">Vergüllə ayır — hərf səhvlərini özümüz düzəldirik.</p>
+      <p className="mt-2 px-4 text-xs text-muted">Vergüllə ayır, hərf səhvlərini özümüz düzəldirik.</p>
 
-      {pantry && <QuickAdd pantry={pantry} busy={busy} onAdd={quickAdd} />}
+      {pantry ? <QuickAdd pantry={pantry} busy={busy} onAdd={quickAdd} /> : <QuickAddSkeleton />}
 
       <div className="mt-4 space-y-3 empty:hidden" aria-live="polite">
         {message && (

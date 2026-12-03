@@ -95,32 +95,36 @@ export function PhotoScreen() {
     <>
       <ScreenTitle
         title="Şəkildən tanıma"
-        subtitle="Masadakı və ya soyuducudakı ərzaqların şəklini çək — tanınanları yoxla və təsdiqlə."
+        subtitle="Masadakı və ya soyuducudakı ərzaqların şəklini çək, sonra tanınanları yoxla və təsdiqlə."
       />
 
+      {/* Fayl input-u gizlidir; klaviatura fokusu aşağıdakı görünən düyməyə düşür. */}
       <input
         ref={input}
         id="photo-input"
         type="file"
         accept="image/*"
         capture="environment"
-        className="sr-only"
+        tabIndex={-1}
+        aria-hidden
+        className="hidden"
         onChange={(event) => choose(event.target.files?.[0])}
       />
 
       {phase === "idle" || phase === "done" ? (
-        <label
-          htmlFor="photo-input"
-          className="flex cursor-pointer flex-col items-center gap-3 rounded-3xl border-2 border-dashed border-forest-900/35 bg-white shadow-card px-6 py-10 text-center transition-colors hover:border-forest-700 focus-within:border-forest-700"
+        <button
+          type="button"
+          onClick={() => input.current?.click()}
+          className="group flex w-full cursor-pointer flex-col items-center gap-3 rounded-3xl border-2 border-dashed border-forest-900/35 bg-white px-6 py-10 text-center shadow-card transition-[border-color,background-color,translate] duration-200 ease-out hover:-translate-y-0.5 hover:border-solid hover:border-forest-700 hover:bg-sage/30 focus-visible:border-solid focus-visible:border-forest-700 motion-reduce:hover:translate-y-0"
         >
-          <span className="grid size-14 place-items-center rounded-full bg-sage text-forest-800">
+          <span className="grid size-14 place-items-center rounded-full bg-sage text-forest-800 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-6 motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0">
             <Camera className="size-7" aria-hidden />
           </span>
           <span className="text-lg font-semibold text-forest-900">
             {phase === "done" ? "Başqa şəkil göndər" : "Şəkil çək və ya seç"}
           </span>
           <span className="text-sm text-muted">Hər şəkil ayrıca yoxlanılır. Şəkil yalnız tanıma üçün istifadə olunur.</span>
-        </label>
+        </button>
       ) : null}
 
       <div className="mt-4 space-y-4" aria-live="polite">

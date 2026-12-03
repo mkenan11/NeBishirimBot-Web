@@ -35,7 +35,7 @@ export function FavoritesScreen() {
     <>
       <ScreenTitle
         title="Seçilmiş reseptlər"
-        subtitle="Bəyəndiyin reseptlər burada saxlanılır — istədiyin vaxt yenidən aç."
+        subtitle="Bəyəndiyin reseptlər burada saxlanılır, istədiyin vaxt yenidən aç."
         aside={items && total > 0 && <Stat value={total} label="resept" />}
       />
       {error && <Notice tone="error">{error}</Notice>}

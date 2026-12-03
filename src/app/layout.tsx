@@ -57,11 +57,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="az" className={`${onest.variable} ${fraunces.variable}`}>
+    <html lang="az" data-scroll-behavior="smooth" className={`${onest.variable} ${fraunces.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only z-50 rounded-md bg-forest-800 px-4 py-2 text-cream focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="sr-only z-50 rounded-full bg-forest-800 px-5 py-3 font-semibold text-cream shadow-card focus:not-sr-only focus:fixed focus:top-2 focus:left-4 focus:inline-flex focus:min-h-11 focus:items-center"
         >
           Əsas məzmuna keç
         </a>

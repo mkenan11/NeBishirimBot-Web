@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { AppNav } from "@/components/app/AppNav";
 import { TelegramIcon } from "@/components/icons";
-import { Logo } from "@/components/Logo";
+import { Logo, logoHover } from "@/components/Logo";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -12,19 +13,21 @@ export const metadata: Metadata = {
 
 export default function AppLayout({ children }: LayoutProps<"/app">) {
   return (
-    <>
+    // Landing ilə app arasında keçid yumşaq crossfade olur (səhifə dəyişəndə də).
+    <ViewTransition>
+      {/* Header konteyneri landing header-i ilə eynidir (max-w-6xl, h-16): keçiddə loqo yerindən tullanmır. */}
       <header className="sticky top-0 z-40 border-b border-forest-900/8 bg-cream/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link href="/" className="flex shrink-0 items-center gap-2 font-semibold text-forest-900">
-            <Logo size={30} preload />
-            <span className="text-[16px] tracking-tight">{site.name}</span>
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+          <Link href="/" className="group flex shrink-0 items-center gap-2.5 font-semibold text-forest-900">
+            <Logo size={34} preload className={logoHover} />
+            <span className="text-[17px] tracking-tight">{site.name}</span>
           </Link>
           <AppNav variant="top" />
           <a
             href={site.links.telegram}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full px-2 py-1.5 text-sm font-medium text-forest-800 hover:bg-forest-900/5"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-forest-800 transition-colors hover:bg-forest-800 hover:text-cream"
           >
             <TelegramIcon className="size-4" />
             <span className="hidden sm:inline">Telegram-da aç</span>
@@ -36,6 +39,6 @@ export default function AppLayout({ children }: LayoutProps<"/app">) {
         {children}
       </main>
       <AppNav variant="bottom" />
-    </>
+    </ViewTransition>
   );
 }

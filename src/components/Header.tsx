@@ -2,15 +2,15 @@ import Link from "next/link";
 import { nav, site } from "@/content/site";
 import { ButtonLink } from "./Button";
 import { GitHubIcon } from "./icons";
-import { Logo } from "./Logo";
+import { Logo, logoHover } from "./Logo";
 import { MobileNav } from "./MobileNav";
 
 export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-forest-900/8 bg-cream/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5 font-semibold text-forest-900">
-          <Logo size={34} preload />
+        <Link href="/" className="group flex shrink-0 items-center gap-2.5 font-semibold text-forest-900">
+          <Logo size={34} preload className={logoHover} />
           <span className="text-[17px] tracking-tight">{site.name}</span>
         </Link>
 
@@ -18,7 +18,7 @@ export function Header() {
           <ul className="flex items-center gap-1 text-[15px] text-muted">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="rounded-full px-3 py-2 transition-colors hover:text-forest-900">
+                <Link href={item.href} className="inline-block rounded-full px-3 py-2 transition-[background-color,color,translate] duration-200 hover:-translate-y-px hover:bg-sage hover:text-forest-900">
                   {item.label}
                 </Link>
               </li>
@@ -28,7 +28,7 @@ export function Header() {
                 href={site.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 transition-colors hover:text-forest-900"
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 transition-[background-color,color,translate] duration-200 hover:-translate-y-px hover:bg-sage hover:text-forest-900"
               >
                 <GitHubIcon className="size-4" />
                 GitHub
