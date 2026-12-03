@@ -73,8 +73,8 @@ export function CookingSteps({ steps }: { steps: string[] }) {
 
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-forest-900/10" aria-hidden>
         <div
-          className="h-full rounded-full bg-forest-600 transition-[width] duration-300"
-          style={{ width: `${(done.size / Math.max(steps.length, 1)) * 100}%` }}
+          className="h-full origin-left rounded-full bg-forest-600 transition-transform duration-300 ease-out"
+          style={{ transform: `scaleX(${done.size / Math.max(steps.length, 1)})` }}
         />
       </div>
 
@@ -109,7 +109,7 @@ export function CookingSteps({ steps }: { steps: string[] }) {
         })}
       </ol>
       {steps.length > 0 && done.size === steps.length && (
-        <p className="mt-4 rounded-2xl bg-forest-800 px-4 py-3 text-center font-semibold text-cream">Nuş olsun! 🍽️</p>
+        <p className="mt-4 rounded-2xl bg-forest-800 px-4 py-3 text-center font-semibold text-cream">Nuş olsun</p>
       )}
     </section>
   );

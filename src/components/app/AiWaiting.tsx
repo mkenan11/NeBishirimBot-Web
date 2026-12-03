@@ -1,6 +1,6 @@
 "use client";
 
-import { Sparkles } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const STEPS = {
@@ -25,7 +25,7 @@ export function AiWaiting({ kind = "search", cards = 3 }: { kind?: keyof typeof 
   return (
     <div role="status" aria-live="polite" className="space-y-3">
       <p className="flex items-center gap-2 rounded-2xl bg-sage px-4 py-3 font-medium text-forest-900">
-        <Sparkles className="size-4 shrink-0 animate-pulse text-orange-ink" aria-hidden />
+        <LoaderCircle className="size-4 shrink-0 animate-spin text-forest-700 motion-reduce:animate-none" aria-hidden />
         {steps[step]}
         <span className="ml-auto text-xs font-normal text-muted">5-20 san</span>
       </p>
@@ -33,7 +33,7 @@ export function AiWaiting({ kind = "search", cards = 3 }: { kind?: keyof typeof 
         <div
           key={i}
           aria-hidden
-          className="rounded-2xl border border-l-4 border-forest-900/10 border-l-forest-900/15 bg-white px-4 py-4 shadow-card"
+          className="rounded-2xl border border-forest-900/10 bg-white px-4 py-4 shadow-card"
         >
           <div className="h-4 w-2/3 animate-pulse rounded-full bg-forest-900/10" />
           <div className="mt-2.5 h-3 w-1/3 animate-pulse rounded-full bg-forest-900/8" />

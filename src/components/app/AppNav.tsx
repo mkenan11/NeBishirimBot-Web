@@ -40,7 +40,7 @@ function NavList({ variant, pathname }: { variant: Variant; pathname: string }) 
                 <Link
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[15px] font-medium transition-[background-color,color,translate] duration-200 hover:-translate-y-px ${
+                  className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[15px] font-medium transition-colors duration-200 ${
                     active ? "bg-forest-800 text-cream hover:bg-forest-950" : "text-muted hover:bg-sage hover:text-forest-900"
                   }`}
                 >

@@ -1,4 +1,4 @@
-import { CirclePlay, Clock, Flame, ShoppingBasket, Users } from "lucide-react";
+import { CirclePlay, Clock, Flame, Lightbulb, ShoppingBasket, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import type { RecipeDetail } from "@/lib/api";
 import { CookingSteps } from "./CookingSteps";
@@ -41,7 +41,7 @@ export function RecipeView({ recipe, actions }: { recipe: RecipeDetail; actions?
         <h2 id="ingredients-title" className="text-xl font-semibold text-forest-900">
           Lazım olan ərzaqlar
         </h2>
-        <p className="mt-1 text-sm text-muted">Miqdarlar təxminidir.</p>
+        <p className="mt-1 text-sm text-muted">Miqdarlar təxminidir</p>
         <ul className="mt-3 divide-y divide-forest-900/8 rounded-3xl border border-forest-900/15 bg-white shadow-card">
           {recipe.ingredients.map((item) => (
             <li key={item.name} className="flex items-baseline justify-between gap-4 px-4 py-3">
@@ -66,7 +66,10 @@ export function RecipeView({ recipe, actions }: { recipe: RecipeDetail; actions?
       <CookingSteps steps={recipe.steps} />
 
       {recipe.note && (
-        <p className="mt-6 rounded-2xl bg-sage px-4 py-3 leading-relaxed text-forest-900">💡 {recipe.note}</p>
+        <p className="mt-6 flex items-start gap-2 rounded-2xl bg-sage px-4 py-3 leading-relaxed text-forest-900">
+          <Lightbulb className="mt-1 size-4 shrink-0 text-forest-700" aria-hidden />
+          <span>{recipe.note}</span>
+        </p>
       )}
 
       <a

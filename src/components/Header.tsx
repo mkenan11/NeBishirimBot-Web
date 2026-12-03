@@ -19,7 +19,7 @@ export function Header() {
           <ul className="flex items-center gap-1 text-[15px] text-muted">
             {nav.map((item) => (
               <li key={item.href}>
-                <HashLink href={item.href} className="inline-block rounded-full px-3 py-2 transition-[background-color,color,translate] duration-200 hover:-translate-y-px hover:bg-sage hover:text-forest-900">
+                <HashLink href={item.href} className="inline-block rounded-full px-3 py-2 transition-[background-color,color] duration-200 hover:bg-sage hover:text-forest-900">
                   {item.label}
                 </HashLink>
               </li>
@@ -29,7 +29,7 @@ export function Header() {
                 href={site.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 transition-[background-color,color,translate] duration-200 hover:-translate-y-px hover:bg-sage hover:text-forest-900"
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 transition-[background-color,color] duration-200 hover:bg-sage hover:text-forest-900"
               >
                 <GitHubIcon className="size-4" />
                 GitHub

@@ -18,7 +18,7 @@ type Phase =
 export function RecipeDetailScreen() {
   const { slug } = useParams<{ slug: string }>();
   const target = parseRecipeSlug(slug);
-  const [phase, setPhase] = useState<Phase>(target ? { kind: "loading" } : { kind: "error", message: "Resept tapılmadı." });
+  const [phase, setPhase] = useState<Phase>(target ? { kind: "loading" } : { kind: "error", message: "Resept tapılmadı" });
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
 

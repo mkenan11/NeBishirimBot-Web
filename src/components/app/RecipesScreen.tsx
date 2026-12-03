@@ -60,7 +60,7 @@ export function RecipesScreen() {
 
   return (
     <>
-      <ScreenTitle title="Nə bişirim?" subtitle="Siyahındakı ərzaqlara uyğun 5 resept." />
+      <ScreenTitle title="Nə bişirim?" subtitle="Siyahındakı ərzaqlara uyğun 5 resept" />
 
       <div className="space-y-3 empty:hidden" aria-live="polite">
         {error && error.code !== "basket_changed" && error.code !== "no_search" && (
@@ -194,7 +194,7 @@ function Results({ state, busy, thinking, run }: { state: RecipesState; busy: bo
             if (!items.length) return null;
             return (
               <section key={group.missing} className="mb-5" aria-label={group.label}>
-                <h2 className="mb-2 flex items-center gap-2 font-sans text-xs font-semibold tracking-wide text-muted uppercase">
+                <h2 className="mb-2 flex items-center gap-2 font-sans text-sm font-medium text-muted">
                   <span className={`size-2 rounded-full ${group.missing ? "bg-orange-500" : "bg-forest-600"}`} aria-hidden />
                   {group.label}
                 </h2>
@@ -203,9 +203,7 @@ function Results({ state, busy, thinking, run }: { state: RecipesState; busy: bo
                     <li key={recipe.index}>
                       <Link
                         href={`/app/recipes/${recipeSlug({ mode: state.mode, page: state.page, index: recipe.index })}`}
-                        className={`group flex items-center gap-3 rounded-2xl border border-l-4 border-forest-900/15 bg-white px-4 py-3.5 shadow-card transition-colors hover:border-forest-900/40 ${
-                          group.missing ? "border-l-orange-500" : "border-l-forest-600"
-                        }`}
+                        className={`group flex items-center gap-3 rounded-2xl border border-forest-900/15 bg-white px-4 py-3.5 shadow-card transition-colors hover:border-forest-900/40`}
                       >
                         <span className="min-w-0 flex-1">
                           <span className="block text-[17px] leading-snug font-semibold text-forest-900">{recipe.name}</span>

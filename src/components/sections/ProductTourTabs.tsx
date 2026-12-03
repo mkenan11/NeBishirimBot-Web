@@ -40,7 +40,7 @@ export function ProductTourTabs({ items }: { items: TourItem[] }) {
             aria-controls={`tour-panel-${item.id}`}
             tabIndex={active === i ? 0 : -1}
             onClick={() => setActive(i)}
-            className={`min-h-11 shrink-0 rounded-full border px-5 text-[15px] font-semibold transition-[background-color,border-color,color,translate] duration-200 ease-out hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 ${
+            className={`min-h-11 shrink-0 rounded-full border px-5 text-[15px] font-semibold transition-[background-color,border-color,color] duration-200 ease-out ${
               active === i
                 ? "border-forest-800 bg-forest-800 text-cream"
                 : "border-forest-900/15 bg-white text-forest-800 hover:border-forest-800 hover:bg-sage"

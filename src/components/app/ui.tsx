@@ -1,6 +1,5 @@
 import { LoaderCircle } from "lucide-react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
-import { LeafShape } from "../icons";
 
 /** App ekranının kompakt yaşıl başlığı: brend rəngi var, amma əsas işi aşağı itələmir. */
 export function ScreenTitle({
@@ -15,7 +14,6 @@ export function ScreenTitle({
 }) {
   return (
     <div className="relative mb-5 overflow-hidden rounded-3xl bg-forest-800 px-5 py-4 text-cream shadow-card sm:px-6 sm:py-5">
-      <LeafShape aria-hidden className="absolute -right-4 -bottom-7 size-24 text-forest-700" />
       <div className="relative flex items-center justify-between gap-4">
         <div className="min-w-0">
           <h1 className="text-[1.6rem] leading-tight font-semibold text-cream sm:text-[1.9rem]">{title}</h1>

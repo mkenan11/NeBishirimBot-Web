@@ -42,7 +42,7 @@ const steps: { title: string; text: string; visual: ReactNode }[] = [
     title: "Bişirməyə başla",
     text: "Miqdarları, çatışmayan ərzaqları və addımları gör. Bəyəndiyini seçilmişlərə saxla.",
     visual: (
-      <span className="flex w-full items-center gap-2.5 rounded-2xl border border-l-4 border-forest-900/12 border-l-forest-600 bg-white px-3 py-2">
+      <span className="flex w-full items-center gap-2.5 rounded-2xl border border-forest-900/12 bg-white px-3 py-2">
         <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-sage text-forest-800">
           <Soup className="size-4" aria-hidden />
         </span>

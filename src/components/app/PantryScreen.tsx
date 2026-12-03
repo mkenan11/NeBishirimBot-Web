@@ -145,7 +145,7 @@ export function PantryScreen({ children }: { children?: ReactNode }) {
       <div className="min-w-0">
       <ScreenTitle
         title="Ərzaqlarım"
-        subtitle="Evdə olanları əlavə et, sonra resept tap."
+        subtitle="Evdə olanları əlavə et, sonra resept tap"
         aside={items && <Stat value={count} label="ərzaq" />}
       />
 
@@ -171,7 +171,7 @@ export function PantryScreen({ children }: { children?: ReactNode }) {
           href="/app/photo"
           aria-label="Şəkildən əlavə et"
           title="Şəkildən əlavə et"
-          className="grid size-10 shrink-0 place-items-center rounded-full text-forest-800 transition-[background-color,scale] duration-200 hover:scale-110 hover:bg-sage motion-reduce:hover:scale-100"
+          className="grid size-10 shrink-0 place-items-center rounded-full text-forest-800 transition-[background-color,scale] duration-200 hover:bg-sage active:scale-95 motion-reduce:active:scale-100"
         >
           <Camera className="size-5" aria-hidden />
         </Link>
@@ -184,7 +184,7 @@ export function PantryScreen({ children }: { children?: ReactNode }) {
           <ArrowUp className="size-5" aria-hidden />
         </button>
       </form>
-      <p className="mt-2 px-4 text-xs text-muted">Vergüllə ayır, hərf səhvlərini özümüz düzəldirik.</p>
+      <p className="mt-2 px-4 text-xs text-muted">Vergüllə ayır, hərf səhvlərini özümüz düzəldirik</p>
 
       <div className="lg:hidden">
         {pantry ? <QuickAdd pantry={pantry} busy={busy} onAdd={quickAdd} /> : <QuickAddSkeleton />}
@@ -391,7 +391,7 @@ export function PantryScreen({ children }: { children?: ReactNode }) {
       >
         {pantry ? <QuickAdd pantry={pantry} busy={busy} onAdd={quickAdd} /> : <QuickAddSkeleton />}
         <div className="rounded-[28px] border border-forest-900/15 bg-white p-6 shadow-phone">
-          <p className="text-xs font-semibold tracking-wide text-orange-ink uppercase">Nə bişirim?</p>
+          <p className="text-sm font-medium text-orange-ink">Nə bişirim?</p>
           <p className="mt-2 font-display text-3xl leading-tight font-semibold text-forest-900">
             {items === null ? "…" : `${count} ərzaq`}
           </p>
@@ -401,7 +401,7 @@ export function PantryScreen({ children }: { children?: ReactNode }) {
           {count > 0 ? (
             <Link
               href="/app/recipes?start=1"
-              className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-orange-500 font-semibold text-forest-950 transition-[background-color,color,box-shadow,translate] duration-200 ease-out hover:-translate-y-0.5 hover:bg-forest-900 hover:text-cream hover:shadow-[0_12px_24px_-12px_rgb(15_36_25/0.7)] motion-reduce:hover:translate-y-0"
+              className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-orange-500 font-semibold text-forest-950 transition-[background-color,color] duration-200 ease-out hover:bg-forest-900 hover:text-cream"
             >
               <UtensilsCrossed className="size-5" aria-hidden />
               Resept tap

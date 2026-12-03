@@ -19,7 +19,7 @@ export function FavoriteDetailScreen() {
   useEffect(() => {
     if (!/^\d{1,18}$/.test(id)) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- etibarsız URL
-      setError("Resept tapılmadı.");
+      setError("Resept tapılmadı");
       return;
     }
     api

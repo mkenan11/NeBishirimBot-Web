@@ -35,7 +35,7 @@ export function FavoritesScreen() {
     <>
       <ScreenTitle
         title="Seçilmiş reseptlər"
-        subtitle="Bəyəndiyin reseptlər burada saxlanılır, istədiyin vaxt yenidən aç."
+        subtitle="Bəyəndiyin reseptlər burada saxlanılır, istədiyin vaxt yenidən aç"
         aside={items && total > 0 && <Stat value={total} label="resept" />}
       />
       {error && <Notice tone="error">{error}</Notice>}
@@ -44,7 +44,7 @@ export function FavoritesScreen() {
         <div className="h-40 animate-pulse rounded-3xl bg-forest-900/5" aria-hidden />
       ) : items.length === 0 ? (
         <div className="rounded-3xl bg-sage px-6 py-8 text-center">
-          <p className="font-semibold text-forest-900">Hələ seçilmiş reseptin yoxdur.</p>
+          <p className="font-semibold text-forest-900">Hələ seçilmiş reseptin yoxdur</p>
           <p className="mt-1 text-[15px] text-muted">
             Resepti açanda «Seçilmişlərə əlavə et» düyməsi ilə saxlaya bilərsən.
           </p>
