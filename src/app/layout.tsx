@@ -26,6 +26,8 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
+  // Google Search Console mülkiyyət təsdiqi (gizli deyil, səhifədə açıq görünür).
+  verification: { google: "k4XNj3eZ3Ahxml6ubHBToV_XwgOYLWbp3sFIm2_3cuQ" },
   authors: [{ name: site.creator, url: site.links.linkedin }],
   creator: site.creator,
   keywords: [
