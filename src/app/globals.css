@@ -72,11 +72,43 @@
   }
 }
 
-/* Səhifə keçidi: React <ViewTransition> brauzerin crossfade-ini işlədir; bir az uzadıb yumşaldırıq. */
-::view-transition-old(*),
+/*
+ * Səhifə keçidi. Köhnə səhifə əvvəlcə tez sönür, yenisi sonra gəlir: iki səhifə yarı-şəffaf üst-üstə düşmür.
+ * Header və loqo yerində qalır (eyni ad, eyni yer); landing-dəki demo kartı «Ərzaqlarım» başlığına çevrilir.
+ */
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+  }
+}
+::view-transition-old(*) {
+  animation: vt-out 140ms cubic-bezier(0.4, 0, 1, 1) both;
+}
 ::view-transition-new(*) {
-  animation-duration: 260ms;
+  animation: vt-in 220ms cubic-bezier(0, 0, 0.2, 1) 110ms both;
+}
+::view-transition-group(site-logo),
+::view-transition-group(pantry-card) {
+  animation-duration: 380ms;
   animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+::view-transition-old(site-logo) {
+  animation: none;
+  opacity: 0;
+}
+::view-transition-new(site-logo) {
+  animation: none;
+}
+::view-transition-old(pantry-card) {
+  animation: vt-out 200ms ease-out both;
+}
+::view-transition-new(pantry-card) {
+  animation: vt-in 260ms ease-out 120ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {

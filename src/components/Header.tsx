@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { nav, site } from "@/content/site";
-import { ButtonLink } from "./Button";
+import { ArrowRight } from "lucide-react";
+import { arrowClass, ButtonLink } from "./Button";
 import { HashLink } from "./HashLink";
 import { GitHubIcon } from "./icons";
 import { Logo, logoHover } from "./Logo";
@@ -8,10 +9,10 @@ import { MobileNav } from "./MobileNav";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-forest-900/8 bg-cream/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-forest-900/8 bg-cream/95 backdrop-blur-sm [view-transition-name:site-header]">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" className="group flex shrink-0 items-center gap-2.5 font-semibold text-forest-900">
-          <Logo size={34} preload className={logoHover} />
+          <Logo size={34} preload className={`${logoHover} [view-transition-name:site-logo]`} />
           <span className="text-[17px] tracking-tight">{site.name}</span>
         </Link>
 
@@ -42,6 +43,7 @@ export function Header() {
           <div className="hidden sm:block">
             <ButtonLink href="/app" className="min-h-10! px-5! text-sm!">
               İndi sına
+              <ArrowRight className={`size-4 ${arrowClass}`} aria-hidden />
             </ButtonLink>
           </div>
           <MobileNav />

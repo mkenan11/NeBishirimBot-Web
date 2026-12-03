@@ -16,10 +16,10 @@ export default function AppLayout({ children }: LayoutProps<"/app">) {
     // Landing ilə app arasında keçid yumşaq crossfade olur (səhifə dəyişəndə də).
     <ViewTransition>
       {/* Header konteyneri landing header-i ilə eynidir (max-w-6xl, h-16): keçiddə loqo yerindən tullanmır. */}
-      <header className="sticky top-0 z-40 border-b border-forest-900/8 bg-cream/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-40 border-b border-forest-900/8 bg-cream/95 backdrop-blur-sm [view-transition-name:site-header]">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <Link href="/" className="group flex shrink-0 items-center gap-2.5 font-semibold text-forest-900">
-            <Logo size={34} preload className={logoHover} />
+            <Logo size={34} preload className={`${logoHover} [view-transition-name:site-logo]`} />
             <span className="text-[17px] tracking-tight">{site.name}</span>
           </Link>
           <AppNav variant="top" />

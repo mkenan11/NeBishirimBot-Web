@@ -6,14 +6,21 @@ export function ScreenTitle({
   title,
   subtitle,
   aside,
+  morph = false,
 }: {
   title: ReactNode;
   subtitle?: ReactNode;
   /** Sağ tərəfdə kiçik göstərici (məs. ərzaq sayı). */
   aside?: ReactNode;
+  /** Səhifə keçidində bu başlıq landing-dəki demo kartından "böyüyür" (view transition adı). */
+  morph?: boolean;
 }) {
   return (
-    <div className="relative mb-5 overflow-hidden rounded-3xl bg-forest-800 px-5 py-4 text-cream shadow-card sm:px-6 sm:py-5">
+    <div
+      className={`relative mb-5 overflow-hidden rounded-3xl bg-forest-800 px-5 py-4 text-cream shadow-card sm:px-6 sm:py-5 ${
+        morph ? "[view-transition-name:pantry-card]" : ""
+      }`}
+    >
       <div className="relative flex items-center justify-between gap-4">
         <div className="min-w-0">
           <h1 className="text-[1.6rem] leading-tight font-semibold text-cream sm:text-[1.9rem]">{title}</h1>

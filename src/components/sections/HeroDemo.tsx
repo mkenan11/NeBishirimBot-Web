@@ -23,7 +23,7 @@ export function HeroDemo() {
   };
 
   return (
-    <div className="relative rounded-[28px] border border-forest-900/15 bg-white p-5 shadow-phone sm:p-6">
+    <div className="relative rounded-[28px] border border-forest-900/15 bg-white p-5 shadow-phone [view-transition-name:pantry-card] sm:p-6">
       <SteamingPot />
       <div className="flex items-center justify-between pl-14">
         <p className="text-sm font-semibold text-forest-900">Evdə nə var?</p>
@@ -40,8 +40,8 @@ export function HeroDemo() {
               onClick={() => toggle(item)}
               className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-[background-color,border-color,color,scale] duration-200 ease-out active:scale-95 motion-reduce:active:scale-100 ${
                 on
-                  ? "border-forest-800 bg-forest-800 text-cream hover:border-forest-950 hover:bg-forest-950"
-                  : "border-forest-900/20 bg-cream text-forest-800 hover:border-forest-800 hover:bg-sage"
+                  ? "border-forest-800 bg-forest-800 text-cream hover:-translate-y-0.5 hover:border-forest-950 hover:bg-forest-950 motion-reduce:hover:translate-y-0"
+                  : "border-forest-900/20 bg-cream text-forest-800 hover:-translate-y-0.5 hover:border-forest-800 hover:bg-sage motion-reduce:hover:translate-y-0"
               }`}
             >
               {on && <Check className="size-3.5" aria-hidden />}

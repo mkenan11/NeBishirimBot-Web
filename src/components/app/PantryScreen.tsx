@@ -146,7 +146,9 @@ export function PantryScreen({ children }: { children?: ReactNode }) {
       <ScreenTitle
         title="Ərzaqlarım"
         subtitle="Evdə olanları əlavə et, sonra resept tap"
-        aside={items && <Stat value={count} label="ərzaq" />}
+        morph
+        // Say nişanı ilk boyamadan yerindədir: siyahı gələndə başlıq sürüşmür (CLS).
+        aside={<Stat value={items ? count : "–"} label="ərzaq" />}
       />
 
       {/* Telegram-dakı kimi tək giriş sətri: yaz, Enter bas və ya şəkil çək. */}
